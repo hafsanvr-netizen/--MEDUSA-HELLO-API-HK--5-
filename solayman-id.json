@@ -1,0 +1,812 @@
+[
+    {
+        "uid": "8025768805",
+        "password": "33B1916C132BAF1CF412E02E389864739644B8EEA45B1A52B015090309D22DCA",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8029219280",
+        "password": "DF8405329EC9A73D392CDF0403BD2D2BAD43769E2C821A6D0AAE428F7FAF7509",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7895686409",
+        "password": "2249CEBD172971A6C93E9B451E5BCE83AD23D9B95B69A4F544414BC163F59249",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7668213085",
+        "password": "84CFB2DF67296855A047483FCBDF2CC91C2D678144E5801F2B665BAD0ACC2277",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7261731452",
+        "password": "7191066891B556DD6C45D592DACB64D52BBB18022FEE5103AE08C44F38BBC7CF",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7704173408",
+        "password": "6B0F9A5683B87171EBD6F89DC5478BE9D13DC836E2FB9B933BD28A992904A7E1",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7871514103",
+        "password": "3C32AC2B540D90919210CF15ACB62C5949ECE431838CB22BA88E06053108014C",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "6989703470",
+        "password": "AA46F3EB859A41156CFF6CD4E459AF4AA97F7D8759C1619BD25C4E5C1534491D",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8246358581",
+        "password": "B3616B889EC461DB26E8703193553DD59CD4951CB43CFABE19D425AC96D0EAA5",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7567716894",
+        "password": "7F98A0A9BD15BCA9D9D9AB8149569EAAB5F5E134DC738D568E171C20D1C45A0B",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7631130607",
+        "password": "E717CA961C8FE4A77C95FF3D378E30766ECA62CC7AB11E316E9CBC3591209B91",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8050300164",
+        "password": "F8385D6B181C0BB65FF6B70372EC0B5423291ECFF22B27A0C4C59A4798B63A37",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7408155185",
+        "password": "DF97BD81F67C5F87D0387CC6AC0A15B56F51E5D4629D02B48AEA669F6B3E3C02",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7681176135",
+        "password": "B2F9613682258E4DE97994E607355D1BAB4E71DB12B00273CA6768F905291B13",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7668213376",
+        "password": "8C1BE720D3B603342A1FF0D61A5166907318ED08607E1872C0A0E5CF50776277",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7563522539",
+        "password": "3B83C0FACEB9BA96E3D6A700DBC22B173F5DFDAC180EDA58716A5FEA1EC4B805",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7869722783",
+        "password": "F3A1350AFFA1AF8F0E17CFE993B402FBBC505D70DBB91BE026A8DC8E3DE361EC",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7664493783",
+        "password": "30443D63094C0577F85AED4013758053071EC1C1CF8373B07A390E8099C38DC0",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7890263734",
+        "password": "D5A3AD63F86E7E7F3615ECCB3C7DA0F8E84CFCBC4308EF35B7789CC078F0D202",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7668133077",
+        "password": "0F3835C8D11CF7442E68B99A5755D64F0E5D42083237C13412202FCBAE8D6E8A",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7872335963",
+        "password": "8F3F9A787331E047A8495529F7831A32EB3A9BB8258BBD3456E3F786D87BF957",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8259121304",
+        "password": "4C652E4B27CB072494B769D2D96AFB617B374AF43A15BD36D5540A8E6AC211BB",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7666575776",
+        "password": "25B22A1670609C5682750CD69964458852533345630A5A5CC2540635A6B54A00",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7674312211",
+        "password": "43B6C928F08699CD3D3DECB3463A17555A57F9E97B35E818973A9ADACAA5C4B4",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7872342286",
+        "password": "67869E009FF6BE9F5166764512942FF529BE09159433E39715F1800BE4CA1947",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8048351900",
+        "password": "10CCC90B0318F22714D1326F54BAF20893FE660AE84846B6BA64D472E8FB49AC",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7870611019",
+        "password": "303580014250298406A6FE7C6535A1B5257C60995E5A40947B55B58543191153",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8030197208",
+        "password": "91BE792DEEE89305A833EEDFA0208B0874E811147EACD347EA185A09DEC8197E",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7671474547",
+        "password": "09509BF03C673D1F7FDF440D4EC5852EEB2191C72F8421E5A2DFC842DBFD1220",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7573307157",
+        "password": "CE8630D6A05D2DD6EB0FE87B74950B4D5A1BB8BF48FCAF5B883CCA324E0B7DAC",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8048351689",
+        "password": "3907C623FF73427C32FFE9505DBF271F47C8BE5C1405F534CBD3F491EED65683",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "6989649316",
+        "password": "58A3AA8051933653650984ED551D54BFB8892A4B10CB1443D467B1817124471F",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8259119054",
+        "password": "460D1A02209BBC0F44CE21542B2668C2016E0E49575C74D2362244A1C27DC82A",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7890263629",
+        "password": "5C9A8514A288D04719E144D1ABB28B77D5C651C06335E12C37A5FB4852D7EA2A",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7238416187",
+        "password": "5105409E978A723E592469DBD35B3F9579725264699B7FB87B1B5233FD7E6EFD",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7871293949",
+        "password": "163A0A0484212ECFCD27E7EAE3509DF4E38EF051A5720509F2499AFD22DDBB0B",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8025751863",
+        "password": "DE25C6711EC2D12515E7E4F89F26E2EA429829517CCDB99E74ADD714D71271E8",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7681159709",
+        "password": "F4716B4C2E2365813C87E30B0D459BBD19F959857DA394165E47DD79C14F4EA5",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8050430906",
+        "password": "8317A78E054D0AD3C499D96A5943659E160AB77443DE374E23EF77C9C384BF83",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7674432887",
+        "password": "AFCEDC58DDB02EECCBDE604B0F7D9A0AAA31D911E7E225E6FEAC40D0C7636497",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7572943261",
+        "password": "A9CF80274BEC40097F61D6C3BC9BF6B5770AB7744C02D166C12B92DC1F40574E",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8166277728",
+        "password": "82484753EE8537C69642DF6EEE6415BC66106D8303C9FA5EB8E7B7CE75AA1052",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8031412228",
+        "password": "DD67AAA5011A2F3F29CA5AF2005B68B2238E7D502B21F1C4EE755E1915970329",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8050429668",
+        "password": "76924378CDFEC0386CB8DA5F9506164584D19B008EBE67CBBA0D5A98B79CF3C7",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7261732143",
+        "password": "A15CCF31069B5191A8DBA6F3E51460C5A83E8BBA1F36836A7F30EF0A6E244D2D",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7663162254",
+        "password": "E6D0BC6129CCD739FA6B1ED3B89B00E8AE07E3701043D4BAD4666DF107BD05E2",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8051215526",
+        "password": "FF752C97D7BC51468B59E18C7564D4082E1FB3616649DEC69696DA3E7D935904",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8048351876",
+        "password": "47BC9252E3A909C41ED35B29E1881D91C8AF8B3537E42A4923C06A105A80CF5C",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8051211552",
+        "password": "17D5174D53743D0EAFD1AD95A9F5BAB369FC6D97C34B155147540380E0C654AF",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8027545194",
+        "password": "CD83817DB453F6A4904730BE8DBE223E61F2C427744047FF424B0F901F8CCB6A",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8265185228",
+        "password": "8C327AF3BA0A38B0AF9D7C067DDD589279BA7188D80A759DE6E8DBD80BD5C473",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8027548563",
+        "password": "FE02109D3D27920C4938A75C420EB9A60524BC1D63E6E3B2BA0978208AFF3A10",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8029842395",
+        "password": "5B53A72C88F46F38B03882845866F87E121ED9978C237AD23A4FA454EB8116B2",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8031249002",
+        "password": "54528E87FD414D6E9B76C2848F4C88E205C2307F480BD41944B5A118D6787176",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8265473919",
+        "password": "18A7485503E729513707C2DDBB9FC4A626A4C9F25E7C93C3EA54975AFA131D53",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8049968276",
+        "password": "33F5D8CDA526D7063FA2B3B1F99BC13FD78458FD96AAA357D0850E4AAB556AFF",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8253428689",
+        "password": "CD6072D78D272C92D88F1447A2F070422BE0F186C58E6AF28DF6DFFB5B579E9D",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7872357774",
+        "password": "BDF1E2A4381638C83A97015170A6507206E8DA32EDCCB912E0516F2B69DBB4FD",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8048569462",
+        "password": "67DC02A2B3BC234D5A78B1A8E61B048D3A84254D9B65FAD46F84E4D27A8897D1",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8253428972",
+        "password": "B010C1676BA1DD1825EED3A851D0D938B03EC1C39ADA5323DC772D79D7B3D8CC",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7652253696",
+        "password": "9ED263570CA61B37EF6BC606222BBE702400E9B961704EA854D14EB0AFE71E77",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8054402319",
+        "password": "781583248DF9E965CF07AF67655A8767452DF3E1D8948F6E3AA6368B1E29BA72",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8050299979",
+        "password": "F77E46D5D8C14BB70E28E064BAF4A88B6380AFA74BAEAA506BB12B422CA6F21C",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8037099328",
+        "password": "302B63AE40B9A0DB465C618E95BF70A3EB2CA91417532810BD77C123009158AD",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8048688233",
+        "password": "AD6F411C4AE6844C2BEF8615729489FE8B196EE49E1349E404DF46B1C4B9F910",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7652253311",
+        "password": "E295758DAF023EFD2ECEC05645BEB190A9825D60F9B0FF66958042050B450368",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "6989640481",
+        "password": "592730570189319DFD38D3F6B411BACB206872C467E9B9E5418A01369662D6C8",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7247235932",
+        "password": "69927C25D5206DACC29433DF12682EF90F89F2B697E67EB72A1F458E074C540C",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7681169041",
+        "password": "6B95EDA7A59C9DD431DA3E1A54030FFD5C220ACAFE258A152838E4EC7F1C7F5F",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7701455062",
+        "password": "AE444C1E673732A98B2883A7A0CCAF8E05F2A1935F92A733FA81A67D506C7B92",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7894004218",
+        "password": "9BF44BB4E2A30E490A243960621397A4FD71E7D478429A3D5A487FECC6020DC4",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8050310271",
+        "password": "372FD1D031E1C7B310CB20D9E43FF58A2F45760A704D33EE8C5A021563DA1BC1",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7674308417",
+        "password": "AD3B33BEC16FE2B49E05CC7FE4BD7597BF3FA8CDEA3D85CAB0A0A8471FD6C2EC",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8025750834",
+        "password": "74A929DEF370EFF6B5C913501083C2634365979651F20AB9630F5D18D19AD68B",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7667268688",
+        "password": "EAEFC3118D00506AAC8F9C9F6B1F35B21F60C87B4DABBF2E7E91EACA541DDB16",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7413483394",
+        "password": "9A5E4A6506EAFB814168010A4CD362002DA20FE314A2D18BB76CA5B1AFC99B51",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8261878189",
+        "password": "3F24318E7B9400929A69D675166B16400B5B1D3E25313C0D9192887D9E388B51",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7896071762",
+        "password": "47EFC62BF983F4A7237554DB7FEC7FF3793E6486B24AED76D03A4B3C9E0DA134",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7704164278",
+        "password": "61CE18C236E70AC94E7581042D528F3EE3FC00DC51A52ECF9E9BAF6A1EC94BE4",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8029218784",
+        "password": "FBD90D4ACFE5ACFD9189F43C73B94F860A26AA7B3E536B530696227B1E17555F",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8050071254",
+        "password": "9244B4E894ECA244E5ED1D327BF79105172E30F2A3211D07FDBA5B52ACCB042E",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8054400468",
+        "password": "E4F3F4D0AEC151264DD89DC744B624F7BF25648FBD9F87A4E0CCE0E95EF34993",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7896068081",
+        "password": "8094CB99CFC7CB577833924046B9FD10F83B166A064B25FF6ECF4D216C002780",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7667268992",
+        "password": "6265B2C4D9A03D397CB3E0F652C2F15033B0CBCBE9A1F0EB6598B8472B900AC6",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7681101530",
+        "password": "B7C9AA5C8CEC006B093326DD70512B836DD26A8B5246F056CC665E2346965CB1",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7572976611",
+        "password": "FC7C9CEEB014FBA03AA2EE8120B4F9543616DBD989A0C16EC491888392F260BF",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7869678281",
+        "password": "AA670CB097A30C0C2A1E04604720A8ADDBB1DE3B177AFF7EB1225FAA23D49814",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8051321807",
+        "password": "DA57F1188B310F62040AEE775D9D992D5CDF5CE9FE28CBB4CCDD91395D74FBFC",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7869848138",
+        "password": "A9B2403D91F122170B4916799143FF01B2A82DB39FE8421696E274E36369DDCD",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7871282121",
+        "password": "B5CED191EB1F15EADEA3FD452EAB879C3FCD8427505CD880544E8E396F8748DB",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8030964625",
+        "password": "8116E0C5863DF34C0845414D70FB7B27BE271935F3CBB1113F862CF31C2B841A",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8048287589",
+        "password": "7D9FFF514261E2E07F35DA7C239110429770032EB89F108FAF063D81066C5062",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8265185177",
+        "password": "B99AAAEC5035C7E35D9461167A0ED47691B1C55A6877556AE1107970BF2D595D",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8030439179",
+        "password": "CD8D0306607B8742B2CA15F0327D8E75670A0F144435856A9E23A4C69F9D647A",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7489782221",
+        "password": "95308BC8EFBB273F2CB4CF9C5A372662E66AF37811D5ABC4BEA24A2ABCAB60AE",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7632172979",
+        "password": "4DB270ABE5D0CE596A24035F2D9E7BBEAB6E76D0B0FE482279DFF7F7263CA6B4",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7559887615",
+        "password": "A63074D4A89193E6311787FAC95CB53FE689E0DF6B5D3D4ADB819E14B4C84CA7",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7884040505",
+        "password": "7C82459169FC3F54C58387A4E1E64A7F2914E0C75049039A71F351F479CE62D5",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7238425566",
+        "password": "A2954DBDA262BC0B62BCD361DA58FA95BD85A6821A56C86F1AB26EE67C498914",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8030430246",
+        "password": "B9B2EE732AA9911EAD71667DC08E0E92884DB5DE1629CAD64FDBEF3CD992D841",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7701453678",
+        "password": "ED0B1978F92702C80B79FD2B35CCF7B68102CD4B9A513A3BDBE2553F82F588F0",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8031381343",
+        "password": "9D60F91C339B5EDD6615D10B99DEFA21A9ADA68A424FD6FB8D4326D531160F40",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7489782466",
+        "password": "44F1D31E01E27ED5CB0654B9F6A578E139C674DFDCDD3A9756F18102F477F81F",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8252987571",
+        "password": "B13FBF8250E873550E6267E05F3829B589D4A84C629BF1D7DD00548F9504021F",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7872332058",
+        "password": "1B58930B781FA6532A3C1976C157929E7EE3CFA80344086316BC090ED2803306",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8261334564",
+        "password": "6B60302309FBD434157D9F1FC150B3DFD97505AA8960342B14BCD605140092F8",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7634443885",
+        "password": "EDC2577E84A8FC2C89895550DCF60297B58F4A35777D74412DE4AC45A9DD4486",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7707749368",
+        "password": "97F16F4EE882A32CD6ECE0B99341ED162BD05214F3DC03272F22717FC89E6CF7",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8024539947",
+        "password": "41AB4227322B5D001F9E71C919324A8221423310D1EE4C8E0AEFB794645EB626",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7167589671",
+        "password": "6D67862D0D4907D539EB99D2DA3775630C6492C54D57B07D305218BB45C55F12",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7134862758",
+        "password": "06962918504B9B0D6CD096E80331220A77CE929DEE23AC1D25A7F8EE5BF3D42C",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7407684988",
+        "password": "D8E167EA9ACB3AAC7DE955D5FAC2AC0D510C5B4CF9DD8757A22FD02A703F6C9E",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7884043656",
+        "password": "4BF540B7BCBF3EAF00DC95E7F9AA630615C46B9F84D1122F1ADCCC388551DF34",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8049291187",
+        "password": "90B284575C8D5A96C9A5E3E9CC3EF4BF0C9E3F7061B75A17E4624E0605959859",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7704176807",
+        "password": "CC6D701095A96C72E70E410F62EC3910F62B66063E65DC95D2BC2FB52235AE53",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8264920189",
+        "password": "C11150E23B7F922B8F23572C170DE23B0F16BA4A0FFC50648C8735E2AD4CC800",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8054397871",
+        "password": "F1623C916838AC53CD6C69A344A2E7E3536CD32A1740A856D0C7FB50672DA3CB",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7573306247",
+        "password": "E832689B8BE7994832A4E9723E719623D3B6170059DCB2207A6BDDD8A3FCABB5",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "6989669332",
+        "password": "46AB6C1A79D3AE73BE65E511F2B88DC209183AAA709685ED215BF6FCFBEB7AA6",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7407684902",
+        "password": "67A148A3F578578A32D20533BC820862ECDF1CFC87E29BEBC3854C6348D7894F",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8031412282",
+        "password": "74E831BB56309F76A3F96F8B82E54EB2CC994AB7E67D346A35F0EFBD95D18BAC",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7666597842",
+        "password": "A45A8A88CEDC83B1560A6272A1F925A5D6D3ED71B4D86329E292426D6423C901",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8265090522",
+        "password": "7FE09D86D6B01976E1F20BF1D7412AB97FFD85AC389D6DD6ECD215D46BACF8B0",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7663001121",
+        "password": "5A4980C401BA889B17A461029189B119A0AD417A90186667BB9CBCA79DA16D2C",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8030979256",
+        "password": "6E65FC372572892787E158650CC9574F71D20225B71D52A788C54A0B0DBCA634",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7408156052",
+        "password": "0715743615CCA39FE61FBB2734D138B76E32A5A9B91AE7511F4AB4E00D81F95E",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7563528692",
+        "password": "2B524072B7321333D791B9C55C2F997E868C92B91834B5DAF26954E04943F0A0",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8260857649",
+        "password": "6548F974801F2FAFED794AD8A4B24B9C0BA2A083FC2821CAE20EFD62EA7D6BFE",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8025759593",
+        "password": "C5582094221D57FFC801A3D1876CDD3C77023DA3B843A39633F2215A13D3DDC9",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7894978215",
+        "password": "5E6F8DB8F1C7599C1884336615A13F0D3497D185B64BFAA92A2029F4611A7442",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7666647209",
+        "password": "4587687222E927C707C98CD56E38CF7E436E69E0A8A385E6AFC1D11BCC9CEF17",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7884042872",
+        "password": "916172D3140AB07A537CBF640B774F53D55B1147DFC1A3DAA66C1933A6EA4F36",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7666653092",
+        "password": "67A8CA35FD64269755C7B10264DF35029BA5A1BD7FAEAAD3A73F3A665AD6F8D6",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7572976412",
+        "password": "3AA62EDA69A5C7C0FFC195103FC88DA7E956435A20BE47D4E0B997FF3085CC28",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7134863832",
+        "password": "EB3C1CB1E3516FB2D9DD38E2624B972AC31A821B2A860DC1892078116FE8AC32",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8051291594",
+        "password": "6C87A0DE0EA1E89E150CC8ACE82070847E4C3FC3FF8D58A250F4BC14503E57C3",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8051940809",
+        "password": "C6540A5E5E05F54EB0F59815738E25C7D2948279796A1E39C512A84085325E88",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7872336232",
+        "password": "72DFCF6FB6D27ED43E786931AA8FBCD500414E5F5F4BAB04CD0A4125454C73F3",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8265185939",
+        "password": "FFB5D08182A1E6BFC4970682A8F2DC54E10CAE1F02FE05A04DD68CFCA30DB48F",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7884038997",
+        "password": "AE0AB8E704F581A1CBD26B7B8B634B2CFF7A41225933AF9C1647EEC18E731643",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7024435095",
+        "password": "493FE01763BA9B8DCF7780E99FBD0D4E8E93FD6B665D9A46E316F08A0F5AA3F7",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8032882884",
+        "password": "CFA315D41CAEDA6EC8FDE26CAC7FC4E41BCBB61C9BBF4B344747DE051F78EB90",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7862066249",
+        "password": "9B930C1BCE5F904CF9DA2A75D73162B91C03022FBE9219C96A912F64A30EE403",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8049815052",
+        "password": "4CB2895A95AC51F6718E5D54709789BF2765D05B7CEEF4CA35736C2FCBA9DC11",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8051298520",
+        "password": "C43D04F6D483BB3EC83BD9718D7093388A1E01892C100393E5F39CEA5ADD1C70",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8025750792",
+        "password": "6F5FAC88C3357CE1102F03E7D757069AA00133A9DD143E0933AFA235E98083E6",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8027548752",
+        "password": "37B9D7A5F1D1C6F3E56EA910474068C73799372CFEAA81D28BE0152CE93CDCFC",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7664494291",
+        "password": "B05D03E095AE500FE5F4D584B811594117245E19A811F873DE1D9D469FF558AA",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7418816948",
+        "password": "EF130D83D878D4FF06956ECBCA3DA2CA9AA2CFCF61E406BB4CC4EE9F48009DE3",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7869722911",
+        "password": "4E5232A8D3B35B9523F97DBB94043E68D0EA26A247F0A163ECDBECB517D3BA02",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7401204748",
+        "password": "FF3B4E0A15572BCB92BEFE3E6205C6A9D6382601165FC125822DEA8BD97A91B8",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7652935747",
+        "password": "7E6B56F2E862794C76B252D47953090F1DEEB389DCC53FCFC1B1B2FACFBC237B",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8280779379",
+        "password": "786C1937FFB259E16991D8B9EFB28DC39C9AB6AB3D208B38D6406AEF0D84B988",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "7663881325",
+        "password": "AE66CE4505159E388E23C3AD032FAB82A5996978B5E2C7D1D66024CA8F5BCFC4",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "7238504731",
+        "password": "47A4BE988AF14207F12B26F938AC0ECCA5E5D4D99CD96BC8A70348E8D32D2E14",
+        "error_reason": "API Error (500): Failed to generate token: Invalid UID or Password — access token not received"
+    },
+    {
+        "uid": "8030980157",
+        "password": "C22D1F656A3FA1FB09E5B92633A314FF95E0DC6E515D689DA134A10173F04EEB",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8027548813",
+        "password": "46E29BC31D95552CA0C0D8730909009CF957805FC41C51B20D7E794172D049C2",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8048258047",
+        "password": "41C2BE80C55ACFF0109B418F4942A11D03FBF008631496FCE02D0C073DFB9E4C",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8280779604",
+        "password": "74B64DB12FA1A55665C7515580877822E36B598A349599C09829EA4411414D09",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8030434897",
+        "password": "2D35A662915B35DAB13223FF7968E3D6A58A77ECC1896375030C9B714E4EAC70",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8051211322",
+        "password": "C639A1FD29A1B0F4D594AC3921C2653E3D976B94CBBC568A2DE8C0039A8EE6E8",
+        "error_reason": "API OK but invalid response format or empty token"
+    },
+    {
+        "uid": "8054397676",
+        "password": "FDF18C9FCD228890E09D6FA6BA490605AD6A9CAA264090BC307308346112D6D1",
+        "error_reason": "API OK but invalid response format or empty token"
+    }
+]
