@@ -1,424 +1,357 @@
+# zexxyh4x Free Fire Like API — OB56
+# Author: zexxyh4x
+
 from flask import Flask, request, jsonify
-import asyncio
+import asyncio, os, sys, json, binascii, logging, warnings
+import requests, aiohttp
+from datetime import datetime
+
+warnings.filterwarnings("ignore")
+try:
+    import urllib3
+    urllib3.disable_warnings()
+except Exception:
+    pass
+
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad
-import binascii
-import aiohttp
-import requests
-import json
-import os
+from google.protobuf.json_format import MessageToJson
+from google.protobuf.message import DecodeError
+
 import like_pb2
-import like_count_pb2
 import uid_generator_pb2
-import threading
-import urllib3
-from datetime import datetime, timezone
+import visit_count_pb2
 
-# -------------------------------
-# API KEY CONFIGURATION
-# -------------------------------
-API_KEY = "hkysxbhyws"
-WRONG_KEY_RESPONSE = {
-    "error": "Unauthorized",
-    "credits": "@HAFSAN_KUN"
-}
-# -------------------------------
-
-LIKES_PER_TOKEN_PER_DAY = 22          # ← প্রতি guest id দিনে ৩০ বার লাইক
-TOKEN_FILE = "token_bd.json"          # সব guest id এখান থেকে লোড হবে
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-# -------------------------------
-# STATE (Vercel is stateless → /tmp ব্যবহার)
-# -------------------------------
-STATE_FILE = "/tmp/token_usage_state.json"
-state_lock = threading.Lock()
+RELEASE_VERSION = "OB56"
+HOST = "0.0.0.0"
+PORT = 5000
 
 
-def _today_utc():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+class _Fmt(logging.Formatter):
+    ICONS = {"DEBUG": "·", "INFO": "›", "WARNING": "!", "ERROR": "×", "CRITICAL": "×"}
+    def format(self, r):
+        icon = self.ICONS.get(r.levelname, "·")
+        msg = r.getMessage()
+        if " | " in msg:
+            tag, body = msg.split(" | ", 1)
+            tag = tag.strip().upper()[:6].ljust(6)
+        else:
+            tag, body = r.levelname[:6].ljust(6), msg
+        line = f"{icon} {self.formatTime(r, '%H:%M:%S')} ┃ {tag} ┃ {body}"
+        if r.exc_info:
+            line += "\n" + self.formatException(r.exc_info)
+        return line
 
 
-def load_state():
-    default = {"date": _today_utc(), "usage": {}}
-    if not os.path.exists(STATE_FILE):
-        return default
-    try:
-        with open(STATE_FILE, "r") as f:
-            state = json.load(f)
-        if state.get("date") != _today_utc():
-            print("New UTC day -> resetting limits")
-            return default
-        state.setdefault("usage", {})
-        return state
-    except Exception as e:
-        print(f"State load error: {e}")
-        return default
-
-
-def save_state(state):
-    try:
-        with open(STATE_FILE, "w") as f:
-            json.dump(state, f)
-    except Exception as e:
-        print(f"State save error: {e}")
-
-
-def load_token_file(file_name):
-    """টোকেন ফাইল লোড করে। ফরম্যাট: [{"token": "..."}, ...] অথবা ["token1", ...]"""
-    try:
-        with open(file_name, "r") as f:
-            tokens = json.load(f)
-        result = []
-        if isinstance(tokens, list):
-            for t in tokens:
-                if isinstance(t, dict) and "token" in t:
-                    result.append(t)
-                elif isinstance(t, str):
-                    result.append({"token": t})
-        if result:
-            return result
-        print(f"Warning: {file_name} invalid format.")
-        return []
-    except FileNotFoundError:
-        print(f"Warning: {file_name} not found.")
-        return []
-    except json.JSONDecodeError:
-        print(f"Warning: {file_name} invalid JSON.")
-        return []
-
-
-def load_all_tokens():
-    tokens = load_token_file(TOKEN_FILE)
-    print(f"Loaded {len(tokens)} tokens from {TOKEN_FILE}")
-    return tokens
-
-
-def encrypt_message(plaintext):
-    key = b'Yg&tc%DEuh6%Zc^8'
-    iv = b'6oyZDr22E3ychjM%'
-    cipher = AES.new(key, AES.MODE_CBC, iv)
-    padded = pad(plaintext, AES.block_size)
-    return binascii.hexlify(cipher.encrypt(padded)).decode('utf-8')
-
-
-def create_protobuf_message(user_id, region):
-    message = like_pb2.like()
-    message.uid = int(user_id)
-    message.region = region
-    return message.SerializeToString()
-
-
-def create_protobuf_for_profile_check(uid):
-    message = uid_generator_pb2.uid_generator()
-    message.krishna_ = int(uid)
-    message.teamXdarks = 1
-    return message.SerializeToString()
-
-
-def enc_profile_check_payload(uid):
-    return encrypt_message(create_protobuf_for_profile_check(uid))
-
-
-async def send_single_like_request(encrypted_like_payload, token_dict, url):
-    edata = bytes.fromhex(encrypted_like_payload)
-    token_value = token_dict.get("token", "")
-    if not token_value:
-        return 999
-    headers = {
-        'User-Agent': "Dalvik/2.1.0 (Linux; U; Android 9; ASUS_Z01QD Build/PI)",
-        'Connection': "Keep-Alive",
-        'Accept-Encoding': "gzip",
-        'Authorization': f"Bearer {token_value}",
-        'Content-Type': "application/x-www-form-urlencoded",
-        'Expect': "100-continue",
-        'X-Unity-Version': "2018.4.11f1",
-        'X-GA': "v1 1",
-        'ReleaseVersion': "OB55"
-    }
-    try:
-        async with aiohttp.ClientSession() as session:
-            async with session.post(url, data=edata, headers=headers,
-                                    timeout=aiohttp.ClientTimeout(total=10)) as response:
-                return response.status
-    except asyncio.TimeoutError:
-        return 998
-    except Exception:
-        return 997
-
-
-def make_profile_check_request(encrypted_profile_payload, server_name, token_dict):
-    token_value = token_dict.get("token", "")
-    if not token_value:
-        return None
-    if server_name == "IND":
-        url = "https://client.ind.freefiremobile.com/GetPlayerPersonalShow"
-    else:
-        url = "https://clientbp.ppmainecoonghj.com/GetPlayerPersonalShow"
-
-    edata = bytes.fromhex(encrypted_profile_payload)
-    headers = {
-        'User-Agent': "Dalvik/2.1.0 (Linux; U; Android 9; ASUS_Z01QD Build/PI)",
-        'Connection': "Keep-Alive",
-        'Accept-Encoding': "gzip",
-        'Authorization': f"Bearer {token_value}",
-        'Content-Type': "application/x-www-form-urlencoded",
-        'Expect': "100-continue",
-        'X-Unity-Version': "2018.4.11f1",
-        'X-GA': "v1 1",
-        'ReleaseVersion': "OB55"
-    }
-    try:
-        response = requests.post(url, data=edata, headers=headers, verify=False, timeout=10)
-        response.raise_for_status()
-        return decode_protobuf_profile_info(response.content)
-    except Exception as e:
-        print(f"Profile check error: {e}")
-        return None
-
-
-def decode_protobuf_profile_info(binary_data):
-    try:
-        items = like_count_pb2.Info()
-        items.ParseFromString(binary_data)
-        return items
-    except Exception as e:
-        print(f"Decode error: {e}")
-        return None
-
-
-def get_like_api_url(server_name):
-    if server_name == "IND":
-        return "https://client.ind.freefiremobile.com/LikeProfile"
-    elif server_name in {"BR", "US", "SAC", "NA"}:
-        return "https://client.us.freefiremobile.com/LikeProfile"
-    else:
-        return "https://clientbp.ppmainecoonghj.com/LikeProfile"
-
-
-def select_tokens_for_likes(all_tokens, state):
-    """
-    token_bd.json এর সব guest ID ব্যবহার করে।
-    প্রতিটি টোকেন দিনে LIKES_PER_TOKEN_PER_DAY (30) বার লাইক দিতে পারবে।
-    যেগুলোর লিমিট শেষ, সেগুলো বাদ যাবে।
-    """
-    usage = state["usage"]
-    selected = []
-    for token_dict in all_tokens:
-        tok = token_dict["token"]
-        used = usage.get(tok, 0)
-        if used < LIKES_PER_TOKEN_PER_DAY:
-            selected.append((token_dict, used))
-    return selected
-
-
-def get_next_profile_token(all_tokens, state):
-    usage = state["usage"]
-    for token_dict in all_tokens:
-        tok = token_dict["token"]
-        if usage.get(tok, 0) < LIKES_PER_TOKEN_PER_DAY:
-            return token_dict
-    return all_tokens[0] if all_tokens else None
+log = logging.getLogger("zexxy")
+log.setLevel(logging.INFO)
+log.handlers.clear()
+_h = logging.StreamHandler(sys.stdout)
+_h.setFormatter(_Fmt())
+log.addHandler(_h)
+log.propagate = False
+logging.getLogger("werkzeug").setLevel(logging.ERROR)
 
 
 app = Flask(__name__)
+app.json.sort_keys = False
+
+
+# ── zexxyh4x VAULT — obfuscated AES key + IV ────────────────────────────────
+# Seed "zexxyh4x" → LCG keystream → XOR → plaintext key/IV at import time.
+_ZZX_SEED = "zexxyh4x"
+_ZZX_KEY_BLOB = bytes.fromhex("014234a3b1f193f681a9be2621187b68")
+_ZZX_IV_BLOB  = bytes.fromhex("410e60addfd99bfdc1b5d63217413f22")
+
+
+def _keystream(seed, n):
+    s = sum(ord(c) for c in seed) & 0xFFFFFFFF
+    out = bytearray()
+    for _ in range(n):
+        s = (s * 31 + 17) & 0xFF
+        out.append(s)
+    return bytes(out)
+
+
+def _unlock(blob, seed=_ZZX_SEED):
+    ks = _keystream(seed, len(blob))
+    return bytes(a ^ b for a, b in zip(blob, ks))
+
+
+_KEY = _unlock(_ZZX_KEY_BLOB)
+_IV  = _unlock(_ZZX_IV_BLOB)
+assert len(_KEY) == 16 and len(_IV) == 16, "zexxyh4x vault: unlock failed"
+
+
+def zexxyh4x_encrypt(data):
+    c = AES.new(_KEY, AES.MODE_CBC, _IV)
+    return binascii.hexlify(c.encrypt(pad(data, AES.block_size))).decode()
+
+
+aes_encrypt = zexxyh4x_encrypt
+
+
+def get_client_url(region):
+    if region == "IND":
+        return "https://clientbp.freefireind.in"
+    if region in ("BR", "US", "SAC", "NA"):
+        return "https://client.us.freefiremobile.com"
+    return "https://clientbp.ppmainecoonghj.com"
+
+
+def _token_file(region):
+    if region == "IND":
+        return "token_ind.json"
+    if region in ("BR", "US", "SAC", "NA"):
+        return "token_br.json"
+    return "token_bd.json"
+
+
+def load_tokens(region):
+    try:
+        with open(_token_file(region), "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:
+        log.error(f"TOKENS | region={region} error={e}")
+        return None
+
+
+def build_like_payload(uid, region):
+    m = like_pb2.like()
+    m.uid = int(uid)
+    m.region = region
+    return m.SerializeToString()
+
+
+def build_uid_payload(uid):
+    m = uid_generator_pb2.uid_generator()
+    m.saturn_ = int(uid)
+    m.garena = 1
+    return m.SerializeToString()
+
+
+def enc_uid(uid):
+    try:
+        return zexxyh4x_encrypt(build_uid_payload(uid))
+    except Exception as e:
+        log.error(f"ENC   | uid={uid} error={e}")
+        return None
+
+
+def decode_protobuf(data):
+    try:
+        info = visit_count_pb2.Info()
+        info.ParseFromString(data)
+        return info
+    except Exception as e:
+        log.error(f"PROTO | error={e}")
+        return None
+
+
+def _headers(token):
+    return {
+        'User-Agent': "Dalvik/2.1.0 (Linux; U; Android 9; ASUS_Z01QD Build/PI)",
+        'Connection': "Keep-Alive",
+        'Accept-Encoding': "gzip",
+        'Authorization': f"Bearer {token}",
+        'Content-Type': "application/x-www-form-urlencoded",
+        'Expect': "100-continue",
+        'X-Unity-Version': "2018.4.11f1",
+        'X-GA': "v1 1",
+        'ReleaseVersion': RELEASE_VERSION,
+    }
+
+
+def fetch_player(enc_uid_hex, region, token):
+    url = get_client_url(region) + "/GetPlayerPersonalShow"
+    try:
+        r = requests.post(
+            url,
+            data=bytes.fromhex(enc_uid_hex),
+            headers=_headers(token),
+            verify=False,
+            timeout=15,
+        )
+        return decode_protobuf(r.content)
+    except Exception as e:
+        log.error(f"FETCH | region={region} error={e}")
+        return None
+
+
+async def send_like(enc_uid_hex, token, url):
+    try:
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                url,
+                data=bytes.fromhex(enc_uid_hex),
+                headers=_headers(token),
+                timeout=aiohttp.ClientTimeout(total=15),
+                ssl=False,
+            ) as r:
+                return r.status
+    except Exception as e:
+        log.error(f"SEND  | error={e}")
+        return None
+
+
+async def blast_likes(uid, region, url, total=220, batch=5, delay=0.4):
+    payload = build_like_payload(uid, region)
+    enc = zexxyh4x_encrypt(payload)
+
+    tokens = load_tokens(region)
+    if not tokens:
+        return None
+
+    results = []
+    n = len(tokens)
+
+    for start in range(0, total, batch):
+        chunk = range(start, min(start + batch, total))
+        tasks = [
+            send_like(enc, tokens[i % n]["token"], url)
+            for i in chunk
+        ]
+        res = await asyncio.gather(*tasks, return_exceptions=True)
+        results.extend(res)
+        await asyncio.sleep(delay)
+
+    dist = {}
+    for r in results:
+        k = r if isinstance(r, int) else (type(r).__name__ if isinstance(r, Exception) else "None")
+        dist[k] = dist.get(k, 0) + 1
+    log.info(
+        f"BLAST | uid={uid} region={region} shots={total} "
+        f"batch={batch} delay={delay}s dist={dist}"
+    )
+    return results
+
+
+@app.route('/like', methods=['GET'])
+def handle_like():
+    uid = request.args.get("uid")
+    region = request.args.get("region", "").upper()
+    t0 = datetime.now()
+
+    if not uid or not region:
+        log.warning("LIKE  | reject — missing uid/region")
+        return jsonify({"error": "uid and region are required"}), 400
+
+    log.info(f"LIKE  | uid={uid} region={region} → start")
+
+    try:
+        tokens = load_tokens(region)
+        if not tokens:
+            raise Exception("could not load tokens for this region")
+
+        token_file = _token_file(region)
+        token_count = len(tokens)
+
+        primary = tokens[0]['token']
+        enc = enc_uid(uid)
+        if not enc:
+            raise Exception("failed to encrypt uid")
+
+        base_url = get_client_url(region)
+        like_url = base_url + "/LikeProfile"
+
+        before = fetch_player(enc, region, primary)
+        if before is None:
+            raise Exception("could not fetch player info (check uid / region)")
+
+        bj = json.loads(MessageToJson(before))
+        before_likes = int(bj.get('AccountInfo', {}).get('Likes', 0) or 0)
+
+        asyncio.run(blast_likes(uid, region, like_url))
+
+        after = fetch_player(enc, region, primary)
+        if after is None:
+            raise Exception("could not fetch player info after likes")
+
+        aj = json.loads(MessageToJson(after))
+        acct = aj.get('AccountInfo', {})
+        after_likes = int(acct.get('Likes', 0) or 0)
+        player_uid = int(acct.get('UID', 0) or 0)
+        player_name = str(acct.get('PlayerNickname', ''))
+        player_region = str(acct.get('PlayerRegion', region))
+        try:
+            player_level = int(acct.get('Levels', 0) or 0)
+        except Exception:
+            player_level = 0
+
+        gained = after_likes - before_likes
+        status = 1 if gained != 0 else 2
+
+        ms = int((datetime.now() - t0).total_seconds() * 1000)
+        log.info(
+            f"LIKE  | uid={uid} region={region} "
+            f"file={token_file} tokens={token_count} "
+            f"before={before_likes} after={after_likes} gained=+{gained} "
+            f"status={status} time={ms}ms"
+        )
+
+        return app.response_class(
+            response=json.dumps({
+                "LikesGivenByAPI": gained,
+                "LikesafterCommand": after_likes,
+                "LikesbeforeCommand": before_likes,
+                "PlayerNickname": player_name,
+                "Level": player_level,
+                "Region": player_region,
+                "UID": player_uid,
+                "status": status,
+                "version": RELEASE_VERSION,
+                "URLusedForLike": base_url,  
+                "TokenCount": token_count,
+                "Owner": "zexxyh4x",
+            }),
+            status=200,
+            mimetype='application/json',
+        )
+
+    except Exception as e:
+        ms = int((datetime.now() - t0).total_seconds() * 1000)
+        log.error(f"LIKE  | uid={uid} region={region} failed in {ms}ms — {e}")
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route('/', methods=['GET'])
 def home():
-    all_tokens = load_all_tokens()
-    with state_lock:
-        state = load_state()
-        usage = state["usage"]
+    here = os.path.dirname(os.path.abspath(__file__))
+    f = os.path.join(here, "index.html")
 
-    total_used = sum(usage.get(t["token"], 0) for t in all_tokens)
-    total_cap = len(all_tokens) * LIKES_PER_TOKEN_PER_DAY
-    remaining = max(0, total_cap - total_used)
+    if os.path.exists(f):
+        try:
+            with open(f, "r", encoding="utf-8") as fh:
+                page = fh.read()
+            page = page.replace("{{VERSION}}", RELEASE_VERSION)
+            page = page.replace("{{TIME}}", datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+            return page, 200, {'Content-Type': 'text/html; charset=utf-8'}
+        except Exception as e:
+            log.error(f"HOME  | index.html error={e}")
 
     return jsonify({
-        "api": "Free Fire Like API",
         "status": "online",
+        "message": "zexxyh4x FF Like API is running",
+        "version": RELEASE_VERSION,
         "endpoints": {
-            "/like": "?key=YOUR_KEY&uid=UID&server_name=BD",
-            "/token_info": "?key=YOUR_KEY"
+            "like": "/like?uid=<uid>&region=<REGION>",
+            "status": "/status",
         },
-        "config": {
-            "token_file": TOKEN_FILE,
-            "total_tokens_loaded": len(all_tokens),
-            "likes_per_token_per_day": LIKES_PER_TOKEN_PER_DAY,
-            "daily_capacity": total_cap
-        },
-        "today_usage": {
-            "date_utc": state.get("date"),
-            "used": total_used,
-            "capacity": total_cap,
-            "remaining": remaining
-        },
-        "credits": "@HAFSAN_KUN"
-    })
+        "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+    }), 200
 
 
-@app.route('/like', methods=['GET'])
-def handle_requests():
-    key = request.args.get('key')
-    if key != API_KEY:
-        return jsonify(WRONG_KEY_RESPONSE), 401
-
-    uid_param = request.args.get("uid")
-    server_name_param = request.args.get("server_name", "BD").upper()
-
-    if not uid_param:
-        return jsonify({"error": "UID is required", "credits": "@HAFSAN_KUN"}), 400
-
-    all_tokens = load_all_tokens()
-    if not all_tokens:
-        return jsonify({
-            "error": f"No tokens loaded from {TOKEN_FILE}",
-            "credits": "@HAFSAN_KUN"
-        }), 500
-
-    with state_lock:
-        state = load_state()
-
-    profile_token = get_next_profile_token(all_tokens, state)
-    if not profile_token:
-        return jsonify({"error": "No token for profile check."}), 500
-
-    enc_uid = enc_profile_check_payload(uid_param)
-    before_info = make_profile_check_request(enc_uid, server_name_param, profile_token)
-    before_likes = int(before_info.AccountInfo.Likes) if (before_info and hasattr(before_info, 'AccountInfo')) else 0
-    print(f"UID {uid_param}: before = {before_likes}")
-
-    # token_bd.json এর সব guest ID ব্যবহার করবে (যাদের 30/দিন লিমিট বাকি)
-    with state_lock:
-        state = load_state()
-        selected = select_tokens_for_likes(all_tokens, state)
-
-    if not selected:
-        return jsonify({
-            "LikesGivenByAPI": 0,
-            "LikesafterCommand": before_likes,
-            "LikesbeforeCommand": before_likes,
-            "PlayerNickname": "N/A",
-            "UID": int(uid_param),
-            "status": 2,
-            "message": f"All tokens reached daily limit ({LIKES_PER_TOKEN_PER_DAY}/token/day). Try again tomorrow (UTC).",
-            "credits": "@HAFSAN_KUN"
-        })
-
-    like_proto = create_protobuf_message(uid_param, server_name_param)
-    enc_like_payload = encrypt_message(like_proto)
-    like_url = get_like_api_url(server_name_param)
-
-    async def send_all():
-        tasks = [
-            send_single_like_request(enc_like_payload, td, like_url)
-            for (td, _u) in selected
-        ]
-        return await asyncio.gather(*tasks, return_exceptions=True)
-
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-    try:
-        results = loop.run_until_complete(send_all())
-    finally:
-        loop.close()
-
-    success_count = 0
-    with state_lock:
-        state = load_state()
-        usage = state["usage"]
-        for (td, _u), res in zip(selected, results):
-            if isinstance(res, int) and res == 200:
-                tok = td["token"]
-                usage[tok] = usage.get(tok, 0) + 1
-                success_count += 1
-        save_state(state)
-
-    after_info = make_profile_check_request(enc_uid, server_name_param, profile_token)
-    after_likes = int(after_info.AccountInfo.Likes) if (after_info and hasattr(after_info, 'AccountInfo')) else before_likes
-    nickname = "N/A"
-    actual_uid = int(uid_param)
-    if after_info and hasattr(after_info, 'AccountInfo'):
-        actual_uid = int(after_info.AccountInfo.UID)
-        if after_info.AccountInfo.PlayerNickname:
-            nickname = str(after_info.AccountInfo.PlayerNickname)
-
-    increment = after_likes - before_likes
-    status = 1 if increment > 0 else 2
-
-    with state_lock:
-        state = load_state()
-        usage = state["usage"]
-    total_used = sum(usage.values())
-    total_cap = len(all_tokens) * LIKES_PER_TOKEN_PER_DAY
-    remaining = max(0, total_cap - total_used)
-
+@app.route('/status', methods=['GET'])
+def status():
     return jsonify({
-        "LikesGivenByAPI": increment,
-        "LikesafterCommand": after_likes,
-        "LikesbeforeCommand": before_likes,
-        "PlayerNickname": nickname,
-        "UID": actual_uid,
-        "status": status,
-        "TokensUsedThisRequest": len(selected),
-        "SuccessfulSends": success_count,
-        "DailyUsage": {
-            "used": total_used,
-            "capacity": total_cap,
-            "remaining": remaining
-        },
-        "credits": "@HAFSAN_KUN"
-    })
-
-
-@app.route('/token_info', methods=['GET'])
-def token_info():
-    key = request.args.get('key')
-    if key != API_KEY:
-        return jsonify(WRONG_KEY_RESPONSE), 401
-
-    all_tokens = load_all_tokens()
-    with state_lock:
-        state = load_state()
-        usage = state["usage"]
-
-    used = sum(usage.get(t["token"], 0) for t in all_tokens)
-    cap = len(all_tokens) * LIKES_PER_TOKEN_PER_DAY
-    remaining = max(0, cap - used)
-
-    per_token_status = []
-    for t in all_tokens:
-        tok = t["token"]
-        u = usage.get(tok, 0)
-        per_token_status.append({
-            "token_preview": tok[:8] + "..." if len(tok) > 8 else tok,
-            "used": u,
-            "remaining": max(0, LIKES_PER_TOKEN_PER_DAY - u),
-            "exhausted": u >= LIKES_PER_TOKEN_PER_DAY
-        })
-
-    active_tokens = sum(1 for t in all_tokens if usage.get(t["token"], 0) < LIKES_PER_TOKEN_PER_DAY)
-
-    return jsonify({
-        "date_utc": state.get("date"),
-        "file": TOKEN_FILE,
-        "total": {
-            "tokens": len(all_tokens),
-            "active_tokens": active_tokens,
-            "exhausted_tokens": len(all_tokens) - active_tokens,
-            "used_today": used,
-            "capacity_today": cap,
-            "remaining_today": remaining
-        },
-        "config": {
-            "LIKES_PER_TOKEN_PER_DAY": LIKES_PER_TOKEN_PER_DAY
-        },
-        "tokens": per_token_status,
-        "credits": "@HAFSAN_KUN"
-    })
+        "status": "online",
+        "version": RELEASE_VERSION,
+        "api": "zexxyh4x FF Like API",
+        "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+    }), 200
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
+    print(f"zexxyh4x FF Like API | {RELEASE_VERSION} | http://{HOST}:{PORT}")
+    print("servers: IND BR US SAC NA BD")
+    app.run(host=HOST, port=PORT, debug=False, use_reloader=False)
